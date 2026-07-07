@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAWBREAKER — a storyboard concept</title>
+<meta name="description" content="JAWBREAKER: a 10-panel pencil-and-charcoal storyboard concept with AI-consistent characters. Two riders, one bad line, one broken jaw.">
+<meta property="og:title" content="JAWBREAKER — a storyboard concept">
+<meta property="og:description" content="A 10-panel charcoal storyboard exploring character consistency with AI image generation.">
+<meta property="og:image" content="images/sc-08.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,500;10..72,800&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ede4cd;
+    --paper-deep: #e3d7ba;
+    --card: #f6efdd;
+    --ink: #29241b;
+    --ink-soft: #57503f;
+    --pencil-red: #b8402a;
+    --tape: rgba(226, 210, 164, 0.55);
+    --shadow: 0 14px 30px -14px rgba(41, 36, 27, 0.45);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Special Elite", "Courier New", monospace;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* paper grain over everything */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.21 0 0 0 0 0.16 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* faint vignette so edges feel like a worn page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(41, 36, 27, 0.14) 100%);
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+
+  /* ============ HEADER SLATE ============ */
+  header {
+    padding: clamp(48px, 9vh, 110px) 0 clamp(30px, 5vh, 60px);
+    position: relative;
+  }
+
+  .slate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 8px;
+    font-size: clamp(11px, 1.4vw, 14px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  h1 {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: clamp(74px, 15vw, 210px);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: clamp(18px, 3vh, 34px) 0 10px -4px;
+    -webkit-text-stroke: 0;
+    text-shadow:
+      1px 1px 0 rgba(41,36,27,0.25),
+      2px 3px 0 rgba(41,36,27,0.12);
+    position: relative;
+  }
+
+  h1 .krak {
+    color: var(--pencil-red);
+    text-shadow: 1px 1px 0 rgba(184,64,42,0.3), 2px 3px 0 rgba(184,64,42,0.15);
+  }
+
+  .slate-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+    border: 2px solid var(--ink);
+    margin-top: clamp(22px, 4vh, 42px);
+  }
+
+  .slate-meta div {
+    padding: 12px 16px 10px;
+    border-right: 2px solid var(--ink);
+    font-size: 13px;
+  }
+  .slate-meta div:last-child { border-right: none; }
+
+  .slate-meta .k {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+
+  .logline {
+    max-width: 640px;
+    margin-top: clamp(24px, 4vh, 44px);
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--ink);
+  }
+
+  .logline em {
+    font-style: normal;
+    background: linear-gradient(transparent 62%, rgba(184, 64, 42, 0.28) 62%);
+  }
+
+  /* red rubber stamp */
+  .stamp {
+    position: absolute;
+    top: clamp(60px, 11vh, 130px);
+    right: clamp(4px, 4vw, 60px);
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: clamp(16px, 2.4vw, 26px);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--pencil-red);
+    border: 3px double var(--pencil-red);
+    border-radius: 6px;
+    padding: 8px 18px 6px;
+    transform: rotate(8deg);
+    opacity: 0.75;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.12' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.15'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.12' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.15'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  section { padding: clamp(36px, 7vh, 84px) 0; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: clamp(26px, 4vh, 46px);
+  }
+
+  .sec-head h2 {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: clamp(34px, 5.5vw, 62px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .sec-head .rule {
+    flex: 1;
+    height: 3px;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 20px);
+    opacity: 0.65;
+    transform: translateY(-6px);
+  }
+
+  .sec-head .no {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(20px, 2.6vw, 30px);
+    color: var(--pencil-red);
+    transform: rotate(-4deg);
+    white-space: nowrap;
+  }
+
+  /* ============ CHARACTER CARDS ============ */
+  .cast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .polaroid {
+    background: var(--card);
+    padding: 14px 14px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    border: 1px solid rgba(41,36,27,0.15);
+  }
+
+  .polaroid img {
+    width: 100%;
+    display: block;
+    border: 1px solid rgba(41,36,27,0.2);
+    cursor: zoom-in;
+  }
+
+  /* tone unification: strip any color, then multiply the image's white
+     paper into the cream card so every board shares one tint */
+  .polaroid, .panel { isolation: isolate; }
+  .polaroid img, .panel img {
+    filter: grayscale(1) contrast(1.02);
+    mix-blend-mode: multiply;
+  }
+
+  .cast .polaroid:first-child { transform: rotate(-1.6deg); }
+  .cast .polaroid:last-child  { transform: rotate(1.2deg); margin-top: clamp(0px, 4vw, 56px); }
+
+  /* tape strips */
+  .tape {
+    position: absolute;
+    width: 120px;
+    height: 34px;
+    background: var(--tape);
+    box-shadow: 0 2px 5px rgba(41,36,27,0.18);
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    backdrop-filter: blur(1px);
+  }
+  .tape.tl { left: 12%; transform: rotate(-38deg); width: 92px; }
+  .tape.tr { left: auto; right: -28px; top: 18px; transform: rotate(48deg); width: 92px; }
+
+  .dossier { margin-top: 14px; }
+
+  .dossier .name {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 34px);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .dossier .role {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pencil-red);
+    margin-bottom: 8px;
+  }
+
+  .dossier p { font-size: 14px; color: var(--ink-soft); }
+
+  /* ============ BOARDS ============ */
+  .boards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(30px, 5vw, 64px) clamp(24px, 4vw, 56px);
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid rgba(41,36,27,0.15);
+    box-shadow: var(--shadow);
+    padding: 12px 12px 14px;
+    position: relative;
+  }
+
+  .panel:nth-child(odd)  { transform: rotate(-0.8deg); }
+  .panel:nth-child(even) { transform: rotate(0.7deg); }
+
+  .panel img {
+    width: 100%;
+    display: block;
+    border: 1px solid rgba(41,36,27,0.2);
+    cursor: zoom-in;
+  }
+
+  .panel .cap {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    margin-top: 12px;
+  }
+
+  .panel .sc {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 2px 9px 0;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+
+  .panel .shot {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pencil-red);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .panel .action { font-size: 13.5px; color: var(--ink-soft); }
+
+  .note {
+    position: absolute;
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(19px, 2.2vw, 25px);
+    color: var(--pencil-red);
+    transform: rotate(-5deg);
+    right: 18px;
+    top: -16px;
+    z-index: 2;
+    text-shadow: 0 1px 0 var(--paper);
+  }
+
+  .note.under { top: auto; bottom: -14px; transform: rotate(3deg); }
+
+  /* full-width money frame */
+  .panel.money {
+    grid-column: 1 / -1;
+    max-width: 880px;
+    justify-self: center;
+    width: 100%;
+    transform: rotate(-0.4deg);
+  }
+
+  /* ============ PROCESS ============ */
+  .process {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: clamp(28px, 5vw, 70px);
+    align-items: start;
+  }
+
+  .process .polaroid { transform: rotate(1.4deg); }
+
+  .steps { counter-reset: step; display: grid; gap: 26px; }
+
+  .step {
+    counter-increment: step;
+    position: relative;
+    padding-left: 64px;
+  }
+
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: -4px;
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--pencil-red);
+    opacity: 0.85;
+  }
+
+  .step h3 {
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .step p { font-size: 14.5px; color: var(--ink-soft); }
+  .step code {
+    font-family: inherit;
+    background: rgba(41,36,27,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 3px solid var(--ink);
+    margin-top: clamp(30px, 6vh, 70px);
+    padding: 26px 0 60px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  footer a { color: var(--pencil-red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .end-slug {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    transform: rotate(-2deg);
+  }
+
+  /* ============ LIGHTBOX ============ */
+  dialog {
+    border: none;
+    background: transparent;
+    padding: 0;
+    max-width: min(94vw, 1400px);
+    max-height: 92vh;
+    outline: none;
+  }
+  dialog::backdrop { background: rgba(24, 21, 15, 0.88); }
+  .dlg-frame {
+    background: var(--card);
+    isolation: isolate;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  dialog img {
+    max-width: min(94vw, 1400px);
+    max-height: 88vh;
+    display: block;
+    cursor: zoom-out;
+    filter: grayscale(1) contrast(1.02);
+    mix-blend-mode: multiply;
+  }
+  dialog .dlg-cap {
+    color: #d8cdb2;
+    font-family: "Special Elite", monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    padding-top: 12px;
+  }
+
+  /* ============ REVEAL ANIMATION ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px) rotate(var(--tilt, 0deg));
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+
+  .panel.reveal:nth-child(odd)  { --tilt: -0.8deg; }
+  .panel.reveal:nth-child(even) { --tilt: 0.7deg; }
+  .panel.money.reveal { --tilt: -0.4deg; }
+  .cast .polaroid.reveal:first-child { --tilt: -1.6deg; }
+  .cast .polaroid.reveal:last-child  { --tilt: 1.2deg; }
+  .process .polaroid.reveal { --tilt: 1.4deg; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition: none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 760px) {
+    .boards, .cast, .process { grid-template-columns: 1fr; }
+    .cast .polaroid:last-child { margin-top: 0; }
+    .stamp { position: static; display: inline-block; margin-top: 20px; }
+    .note { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="slate-top">
+    <span>Storyboard // Concept Piece</span>
+    <span>Pencil &amp; Charcoal</span>
+    <span>10 Panels + Cast</span>
+  </div>
+
+  <h1>JAW<span class="krak">BREAKER</span></h1>
+  <div class="stamp">Concept — Not for Production</div>
+
+  <div class="slate-meta">
+    <div><span class="k">Prod. No.</span> SB-001</div>
+    <div><span class="k">Scenes</span> 1 – 10</div>
+    <div><span class="k">Medium</span> AI Charcoal Boards</div>
+    <div><span class="k">Characters</span> Locked via Ref Sheet</div>
+    <div><span class="k">Runtime</span> ~40 sec</div>
+  </div>
+
+  <p class="logline">
+    Two riders talk business outside a roadside bar. He says
+    <em>the one thing you don't say</em> to a woman who hits harder
+    than he does. A ten-panel study in escalation, drawn by a machine
+    that was told to keep its actors consistent — and mostly listened.
+  </p>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ CAST ============ -->
+  <section id="cast">
+    <div class="sec-head">
+      <h2>The Cast</h2>
+      <div class="rule"></div>
+      <span class="no">two riders, no extras</span>
+    </div>
+
+    <div class="cast">
+      <figure class="polaroid reveal" style="--d:0s">
+        <span class="tape"></span>
+        <img src="images/card-raven.jpg" alt="Character card for Raven: a woman with long wavy dark hair in a leather motorcycle jacket, drawn in pencil and charcoal" data-cap="Character Card — Raven">
+        <figcaption class="dossier">
+          <div class="role">Lead — The Professional</div>
+          <div class="name">Raven</div>
+          <p>Long hair, leather jacket, café racer. Talks business,
+          keeps it civil, ends conversations decisively. Do not
+          test the right hand.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="polaroid reveal" style="--d:0.12s">
+        <span class="tape"></span>
+        <img src="images/card-duke.jpg" alt="Character card for Duke: a heavyset bald biker with a handlebar mustache and patched leather vest, drawn in pencil and charcoal" data-cap="Character Card — Duke">
+        <figcaption class="dossier">
+          <div class="role">Supporting — The Mistake</div>
+          <div class="name">Duke</div>
+          <p>Bald, patched vest, chopper, est. 1974. Confuses volume
+          with charm. His jaw appears courtesy of scene eight.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ BOARDS ============ -->
+  <section id="boards">
+    <div class="sec-head">
+      <h2>The Boards</h2>
+      <div class="rule"></div>
+      <span class="no">read left → right, wince at 8</span>
+    </div>
+
+    <div class="boards">
+      <figure class="panel reveal">
+        <img src="images/sc-01.jpg" alt="Storyboard panel 1: wide shot of a roadside biker bar at dusk with two motorcycles and two riders" data-cap="SC 1 — Wide / Establishing">
+        <figcaption class="cap">
+          <span class="sc">1</span>
+          <div><span class="shot">Wide — Establishing</span>
+          <span class="action">Roadside bar, dusk. Two bikes, two riders, one conversation.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal" style="--d:0.08s">
+        <img src="images/sc-02.jpg" alt="Storyboard panel 2: two-shot of Raven and Duke talking across their motorcycles" data-cap="SC 2 — Two-Shot">
+        <figcaption class="cap">
+          <span class="sc">2</span>
+          <div><span class="shot">Medium — Two-Shot</span>
+          <span class="action">Business talk across the handlebars. So far, so civil.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal">
+        <img src="images/sc-03.jpg" alt="Storyboard panel 3: close-up of Raven speaking, calm and professional" data-cap="SC 3 — Close on Raven">
+        <figcaption class="cap">
+          <span class="sc">3</span>
+          <div><span class="shot">Close — Raven</span>
+          <span class="action">She keeps it professional.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal" style="--d:0.08s">
+        <img src="images/sc-04.jpg" alt="Storyboard panel 4: low-angle close-up of Duke smirking" data-cap="SC 4 — Close on Duke">
+        <figcaption class="cap">
+          <span class="sc">4</span>
+          <div><span class="shot">Close — Duke, Low Angle</span>
+          <span class="action">He doesn't.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal">
+        <span class="note">the line he shouldn't have said →</span>
+        <img src="images/sc-05.jpg" alt="Storyboard panel 5: over-the-shoulder shot of Duke leaning in and saying something crude, a scribbled speech bubble above him" data-cap="SC 5 — Over-the-Shoulder">
+        <figcaption class="cap">
+          <span class="sc">5</span>
+          <div><span class="shot">OTS — Favor Duke</span>
+          <span class="action">Dialogue redacted. The scribble says enough. Her fist starts a countdown.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal" style="--d:0.08s">
+        <span class="note under">hold this 12 frames</span>
+        <img src="images/sc-06.jpg" alt="Storyboard panel 6: extreme close-up of Raven's cold stare, inset detail of her gloved fist clenching" data-cap="SC 6 — Extreme Close-Up">
+        <figcaption class="cap">
+          <span class="sc">6</span>
+          <div><span class="shot">ECU — Eyes / Insert — Fist</span>
+          <span class="action">Something behind her eyes goes very quiet.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal">
+        <img src="images/sc-07.jpg" alt="Storyboard panel 7: dynamic action shot of Raven winding up a punch with sweeping motion lines while Duke grins, oblivious" data-cap="SC 7 — Action / Wind-Up">
+        <figcaption class="cap">
+          <span class="sc">7</span>
+          <div><span class="shot">Action — Wind-Up</span>
+          <span class="action">Full pivot off the back foot. He's still grinning.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal" style="--d:0.08s">
+        <span class="note">THE money frame</span>
+        <img src="images/sc-08.jpg" alt="Storyboard panel 8: the impact frame, Raven's cross connecting with Duke's jaw, impact starburst and the sound effect KRAK" data-cap="SC 8 — Impact">
+        <figcaption class="cap">
+          <span class="sc">8</span>
+          <div><span class="shot">Impact — Canted Close</span>
+          <span class="action">KRAK. Right cross, jaw, goodnight.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal">
+        <img src="images/sc-09.jpg" alt="Storyboard panel 9: Duke toppling off his chopper clutching his jaw while Raven shakes out her hand" data-cap="SC 9 — Aftermath">
+        <figcaption class="cap">
+          <span class="sc">9</span>
+          <div><span class="shot">Wide — Aftermath</span>
+          <span class="action">Duke and gravity settle their differences. Raven shakes it off.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="panel reveal" style="--d:0.08s">
+        <img src="images/sc-10.jpg" alt="Storyboard panel 10: closing wide shot, Raven riding away toward the horizon while Duke sits in the dirt by his fallen bike" data-cap="SC 10 — Closing Wide">
+        <figcaption class="cap">
+          <span class="sc">10</span>
+          <div><span class="shot">Wide — Closing</span>
+          <span class="action">She rides. He sits. The bar sign hums. Fade out.</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process">
+    <div class="sec-head">
+      <h2>Keeping the Cast Consistent</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="process">
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Write the cast in ink</h3>
+          <p>Each character gets one canonical text description — face,
+          hair, build, wardrobe — repeated <em>verbatim</em> in every
+          single prompt. The model never gets room to improvise a new
+          face.</p>
+        </div>
+        <div class="step reveal" style="--d:0.1s">
+          <h3>Generate a reference sheet</h3>
+          <p>Individual character cards first, then a side-by-side
+          two-shot reference sheet establishing relative height, bulk,
+          and wardrobe in the target charcoal style. That sheet becomes
+          the single source of truth.</p>
+        </div>
+        <div class="step reveal" style="--d:0.2s">
+          <h3>Never generate — always edit</h3>
+          <p>Every one of the ten panels is an <code>edit</code> of the
+          reference sheet, not a fresh generation: "redraw these two
+          exact characters as storyboard panel N." Identity rides along
+          in the pixels; composition changes in the prompt.
+          Model: <code>gemini-3.1-flash-image</code>.</p>
+        </div>
+      </div>
+
+      <figure class="polaroid reveal" style="--d:0.15s">
+        <span class="tape tl"></span><span class="tape tr"></span>
+        <img src="images/ref-sheet.jpg" alt="Two-character reference sheet showing Raven and Duke standing side by side, used as the source image for every storyboard panel" data-cap="The Reference Sheet — source of truth for all 10 panels">
+        <figcaption class="dossier">
+          <div class="role">The Source of Truth</div>
+          <p>All ten panels above are edits of this one image.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>JAWBREAKER — a storyboard concept · boards generated with
+    Gemini 3.1 Flash Image via <a href="https://github.com/j-east/pixel-surgeon-mcp">pixel-surgeon-mcp</a></span>
+  <span class="end-slug">— cut to black.</span>
+</footer>
+
+<dialog id="lightbox">
+  <div class="dlg-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <div class="dlg-cap" id="lightbox-cap"></div>
+</dialog>
+
+<script>
+  // lightbox
+  const dlg = document.getElementById('lightbox');
+  const dlgImg = document.getElementById('lightbox-img');
+  const dlgCap = document.getElementById('lightbox-cap');
+
+  document.querySelectorAll('main img, .cast img').forEach(img => {
+    img.addEventListener('click', () => {
+      dlgImg.src = img.src;
+      dlgImg.alt = img.alt;
+      dlgCap.textContent = img.dataset.cap || '';
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', () => dlg.close());
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
